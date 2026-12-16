@@ -172,7 +172,7 @@ function PhotosTab({ property, onChange }: { property: OwnerProperty; onChange: 
     const [images, setImages] = useState(property.images ?? []);
     const [dragging, setDragging] = useState<number | null>(null);
 
-    useEffect(() => setImages(property.images ?? []), [property.images]);
+    useEffect(() => { setImages(property.images ?? []); }, [property.images]);
 
     const upload = useMutation({
         mutationFn: async (files: FileList) => {
