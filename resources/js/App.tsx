@@ -13,6 +13,8 @@ const Management = lazy(() => import('@/pages/public/Management'));
 const About = lazy(() => import('@/pages/public/About'));
 const Contact = lazy(() => import('@/pages/public/Contact'));
 const Login = lazy(() => import('@/pages/public/Login'));
+const ForgotPassword = lazy(() => import('@/pages/public/ForgotPassword'));
+const ResetPassword = lazy(() => import('@/pages/public/ResetPassword'));
 const NotFound = lazy(() => import('@/pages/public/NotFound'));
 
 const DashboardLayout = lazy(() => import('@/components/layout/DashboardLayout'));
@@ -64,6 +66,8 @@ export default function App() {
                         <Route path="about" element={<About />} />
                         <Route path="contact" element={<Contact />} />
                         <Route path="login" element={<Login />} />
+                        <Route path="forgot-password" element={<ForgotPassword />} />
+                        <Route path="reset-password" element={<ResetPassword />} />
                         <Route path="*" element={<NotFound />} />
                     </Route>
 

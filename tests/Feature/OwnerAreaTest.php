@@ -7,7 +7,6 @@ use App\Models\Property;
 use App\Models\RentPayment;
 use App\Models\Tenant;
 use App\Models\User;
-use App\Support\DemoReset;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -24,7 +23,7 @@ class OwnerAreaTest extends TestCase
     {
         parent::setUp();
         $this->seed(DemoSeeder::class);
-        $this->admin = User::where('email', config('demo.email'))->first();
+        $this->admin = User::where('email', config('admin.email'))->first();
         $this->koffi = User::where('email', 'koffi.mensah@example.com')->first();
         $this->aicha = User::where('email', 'aicha.diallo@example.com')->first();
     }
@@ -37,16 +36,10 @@ class OwnerAreaTest extends TestCase
 
     public function test_login_with_wrong_password_fails(): void
     {
-        $this->postJson('/api/login', ['email' => config('demo.email'), 'password' => 'nope'])
+        $this->postJson('/api/login', ['email' => config('admin.email'), 'password' => 'nope'])
             ->assertUnprocessable()->assertJsonValidationErrors('email');
     }
 
-    public function test_demo_login_works(): void
-    {
-        $this->postJson('/api/login', ['email' => config('demo.email'), 'password' => config('demo.password')])
-            ->assertOk()->assertJsonPath('user.is_demo', true);
-        $this->getJson('/api/owner/overview')->assertOk()->assertJsonStructure(['kpis', 'revenue', 'overdue']);
-    }
 
     public function test_owners_only_see_their_own_data(): void
     {
@@ -130,16 +123,4 @@ class OwnerAreaTest extends TestCase
         ]]])->assertOk()->assertJsonCount(1, 'data.rooms');
     }
 
-    public function test_demo_reset_restores_the_original_data(): void
-    {
-        $count = Property::count();
-        Property::query()->first()->forceDelete();
-        Lease::query()->update(['monthly_rent' => 1]);
-
-        DemoReset::run();
-
-        $this->assertSame($count, Property::count());
-        $this->assertSame(0, Lease::where('monthly_rent', 1)->count());
-        $this->assertSame(1, User::where('email', config('demo.email'))->count());
-    }
 }

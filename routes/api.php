@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\InboundController;
 use App\Http\Controllers\Api\Owner;
 use App\Http\Controllers\Api\PropertyController;
@@ -23,6 +24,8 @@ Route::middleware('throttle:forms')->group(function () {
 Route::get('session', [AuthController::class, 'session']);
 Route::post('login', [AuthController::class, 'login'])->middleware('throttle:login');
 Route::post('logout', [AuthController::class, 'logout'])->middleware('auth');
+Route::post('forgot-password', [PasswordResetController::class, 'forgot'])->middleware('throttle:password');
+Route::post('reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:password');
 
 // Owner / agency back office
 Route::middleware('auth')->prefix('owner')->group(function () {

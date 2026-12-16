@@ -72,7 +72,6 @@ export interface User {
     email: string;
     role: 'admin' | 'owner';
     company: string | null;
-    is_demo: boolean;
 }
 
 export interface Tenant {

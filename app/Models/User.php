@@ -33,10 +33,6 @@ class User extends Authenticatable
         return $this->role === self::ROLE_ADMIN;
     }
 
-    public function isDemo(): bool
-    {
-        return $this->email === config('demo.email');
-    }
 
     public function properties(): HasMany
     {

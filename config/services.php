@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    // Transactional e-mail (free plan: 300 e-mails a day). https://app.brevo.com/settings/keys/api
+    'brevo' => [
+        'key' => env('BREVO_API_KEY'),
+    ],
+
 ];

@@ -16,7 +16,7 @@ use Illuminate\Support\Str;
 
 /**
  * Realistic demo data for a West African agency (prices in XOF).
- * Safe to run repeatedly: users are upserted, everything else is recreated by DemoReset.
+ * Safe to run repeatedly: users are upserted, everything else is recreated by the installer.
  */
 class DemoSeeder extends Seeder
 {
@@ -24,9 +24,9 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
-        $agency = User::updateOrCreate(['email' => config('demo.email')], [
-            'name' => 'Agence Luxe (démo)',
-            'password' => config('demo.password'),
+        $agency = User::updateOrCreate(['email' => config('admin.email')], [
+            'name' => 'Agence Luxe',
+            'password' => config('admin.password') ?: Str::random(40),
             'role' => User::ROLE_ADMIN,
             'company' => 'Luxe Agency',
             'phone' => '+229 01 97 00 00 00',
