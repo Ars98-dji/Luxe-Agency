@@ -6,7 +6,7 @@ A full-stack real estate platform for a West African agency (Cotonou, Abidjan, L
 a public listings site with an **interactive 3D tour of every room**, and a back office
 where landlords manage properties, tenants, leases, rent collection and maintenance.
 
-> Demo project by **[Arsène Djivoedo](https://arsenedjivoedo.vercel.app)**. Properties, people and amounts are fictional.
+> Demo project by **[Arsène Djivoedo](https://arsene-djivoedo.vercel.app)**. Properties, people and amounts are fictional.
 > Demo login: `demo@luxe-agency.com` / `demo2026` (data resets every 24 h).
 
 ## Features

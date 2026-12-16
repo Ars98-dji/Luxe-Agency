@@ -113,7 +113,7 @@ function Footer() {
                     <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
                     <p>
                         {t('footer.builtBy')}{' '}
-                        <a href="https://arsenedjivoedo.vercel.app" target="_blank" rel="noopener" className="text-slate-300 hover:text-white">
+                        <a href="https://arsene-djivoedo.vercel.app" target="_blank" rel="noopener" className="text-slate-300 hover:text-white">
                             Arsène Djivoedo
                         </a>
                     </p>
