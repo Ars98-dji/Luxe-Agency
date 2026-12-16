@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
+import MadeByBanner from './components/MadeByBanner';
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import PublicLayout from '@/components/layout/PublicLayout';
@@ -85,6 +86,7 @@ export default function App() {
                     </Route>
                 </Routes>
             </Suspense>
+            <MadeByBanner siteName="Luxe Agency" hideOn={/\/tour$/} />
         </>
     );
 }
